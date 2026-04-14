@@ -1,39 +1,34 @@
-# SwiftBank Simulation
+# SwiftBank Premium Simulation
 
-A simple, robust command-line banking system built with **Python** and **SQLite**. This system allows users to manage their finances with persistent storage, ensuring that transaction data and balances are saved across sessions.
+A sophisticated command-line banking system evolved with advanced financial features and a premium CLI interface.
 
-## 🚀 Features
+## ✨ New Features
 
-- **Deposit Money**: Instantly add funds to your account.
-- **Withdraw Money**: Securely remove funds with balance validation.
-- **Balance Tracking**: Real-time balance updates stored in an SQLite database.
-- **Transaction History**: Comprehensive logs of every deposit and withdrawal with timestamps.
+1.  **Multi-Account Management & Transfers**: 
+    - Create multiple accounts (e.g., Savings, Checking, Business).
+    - Seamlessly transfer funds between your internal accounts with real-time balance updates.
+2.  **Spending Analytics & Categorization**:
+    - Tag every transaction (e.g., Food, Rent, Salary).
+    - View a categorized summary of your expenses to track spending habits.
+3.  **Interest Accrual Simulation**:
+    - Apply a compounded interest rate (default 5%) to your balance with a single command to simulate financial growth over time.
 
-## 🛠️ Transaction Logic
+## 🎨 Premium CLI Experience
+The system now uses **ANSI Color Schemes** to provide a visually rich and "live" dashboard experience directly in your terminal:
+- **Green**: Successful transactions and positive balances.
+- **Yellow**: Transaction amounts and history details.
+- **Cyan**: Account types and headers.
+- **Red/Fail**: Error messages and insufficient funds warnings.
 
-The system follows a strict ACID (Atomicity, Consistency, Isolation, Durability) approach to ensure data integrity:
-
-1. **SQLite Backend**: All data is stored in `bank.db`.
-2. **Atomic Updates**: Deposits and withdrawals are performed within SQL transactions. If an update fails, the balance remains unchanged.
-3. **Validation**:
-   - **Non-negative Inputs**: The system rejects negative or zero amounts for both deposits and withdrawals.
-   - **Overdraft Protection**: Withdrawals are only permitted if the current balance is greater than or equal to the requested amount.
-4. **Relational Mapping**: Transactions are linked to user accounts via a Foreign Key (`account_id`), allowing for future scalability (e.g., multiple accounts).
+## 🛠️ Enhanced Logic
+- **Schema Evolution**: The SQLite database now supports `category` fields and `related_account_id` for relational mapping between transfers.
+- **Transactional Integrity**: Transfers are atomic; if the deposit to the target account fails, the withdrawal from the source is rolled back (and vice-versa).
+- **Relational Analytics**: SQL `GROUP BY` queries provide instant categorical spending reports.
 
 ## 🏃 How to Run
-
-1. Make sure you have Python 3.x installed.
-2. Clone the repository.
-3. Run the script:
-   ```bash
-   python banking_system.py
-   ```
-
-## 📂 Project Structure
-
-- `banking_system.py`: The main application logic and CLI.
-- `bank.db`: The SQLite database (generated on first run).
-- `README.md`: Project documentation.
+```powershell
+python banking_system.py
+```
 
 ---
 *Created for portfolio demonstration.*
